@@ -34,14 +34,13 @@ public class Main {
 Чтобы результаты каждого цикла были на отдельной строке, между блоками кода добавьте команду System.out.println();*/
         System.out.println("Задание 2");
         int a = 0;
-        int b = 11;
+        int b = 10;
         while (a < 10) {
             a++;
             System.out.print(a + " ");
         }
         System.out.println();
-        while (b > 1) {
-            b--;
+        for (; b > 0; b--) {
             System.out.print(b + " ");
         }
         System.out.println();
@@ -52,11 +51,11 @@ public class Main {
 В консоль выведите результат операции на каждый год в формате: «Год …, численность населения составляет …».*/
         System.out.println("Задание 3");
         int population = 12000000;
-        int BIRTH_RATE_PER_THOUSANT = 17;
-        int MORTALITY_RATE_PER_THOUSANT = 8;
+        int birthRatePerThoutsant = 17;
+        int mortalityRatePerThousant = 8;
         int year = 0;
         while (year < 10) {
-            population = population + (population / 1000 * BIRTH_RATE_PER_THOUSANT) - (population / 1000 * MORTALITY_RATE_PER_THOUSANT);
+            population = population + (population / 1000 * birthRatePerThoutsant) - (population / 1000 * mortalityRatePerThousant);
             year++;
             System.out.println("Год " + year + ", численность населения составляет " + population + ".");
         }
@@ -68,23 +67,13 @@ public class Main {
 Выведите в консоль результат программы с указанием суммы накоплений по каждому месяцу.*/
         System.out.println("Задание 4 (если Василий не будет пополнять ежемесячно по 15000 рублей.");
         int initialPayment = 15000;
-        double RATE_PER_YEAR = 12 / 7;
+        double RATE_PER_YEAR = 0.07;
         int month = 0;
         double totalSum = 15000;
         while (totalSum < 12000000) {
-            totalSum = totalSum + totalSum / 100 * RATE_PER_YEAR;
+            totalSum = totalSum + totalSum * RATE_PER_YEAR;
             month++;
             System.out.println("За " + month + " месяц сумма накоплений составляет " + (int) totalSum);
-        }
-        System.out.println("Задание 4 (если Василий будет пополнять ежемесячно по 15000 рублей.");
-        int initialPayment1 = 15000;
-        int month1 = 0;
-        double totalSum1 = 15000;
-        while (totalSum1 < 12000000) {
-            totalSum1 = totalSum1 + totalSum1 / 100 * RATE_PER_YEAR;
-            totalSum1 = totalSum1 + 15000;
-            month1++;
-            System.out.println("За " + month1 + " месяц сумма накоплений составляет " + (int) totalSum1);
         }
         /*Задача 5
 Видоизмените программу таким образом, чтобы в консоль выводились не все месяцы подряд, а только каждый шестой.
@@ -94,7 +83,7 @@ public class Main {
         int month5 = 0;
         double totalSum5 = 15000;
         while (totalSum5 < 12000000) {
-            totalSum5 = totalSum5 + totalSum5 / 100 * RATE_PER_YEAR;
+            totalSum5 = totalSum5 + totalSum5 * RATE_PER_YEAR;
             month5++;
             if (month5 % 6 == 0) {
                 System.out.println("За " + month5 + " месяц сумма накоплений составляет " + (int) totalSum5);
@@ -110,7 +99,7 @@ public class Main {
         int month6 = 0;
         double totalSum6 = 15000;
         while (month6 <= 108) {
-            totalSum6 = totalSum6 + totalSum6 / 100 * RATE_PER_YEAR;
+            totalSum6 = totalSum6 + totalSum6 * RATE_PER_YEAR;
             month6++;
             if (month6 % 6 == 0) {
                 System.out.println("За " + month6 + " месяц сумма накоплений составляет " + (int) totalSum6 + " рублей.");
@@ -126,7 +115,7 @@ public class Main {
 В нашем месяце 31 день. В результате у вас должно получиться от 4 до 5 сообщений с напоминаниями по разным датам.*/
         System.out.println("Задание 7");
         int friday = 3;
-        while (friday < 31) {
+        while (friday <= 31) {
             System.out.println("Сегодня пятница, " + friday + "-е число. Необходимо подготовить отчет.");
             friday = friday + 7;
         }
